@@ -8,7 +8,7 @@ on:
 jobs:
   version-drift:
     name: Version drift gate
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
       - name: Every version literal must equal the VERSION file
@@ -16,7 +16,7 @@ jobs:
 
   core-tests:
     name: LedgeCore tests
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
       - name: Run unit tests
@@ -24,7 +24,7 @@ jobs:
 
   core-platforms:
     name: LedgeCore typechecks for watchOS, iOS and macOS
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
       - name: Typecheck against every SDK the core ships in
@@ -32,7 +32,7 @@ jobs:
 
   mac-build:
     name: Mac app builds
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - uses: actions/checkout@v6
       - name: Build Ledge.app
