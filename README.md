@@ -36,6 +36,8 @@
 
 ## Screenshots
 
+Every image is marked SAMPLE VIEW: real screenshots with the entries, times and device details replaced by made-up ones.
+
 <table>
 <tr>
 <td width="33%" align="center">
@@ -73,12 +75,21 @@
 <table>
 <tr>
 <td width="50%" align="center">
-<img alt="Ledge on the Apple Watch app list" src="design/screenshots/watch-app-list.png" width="240"><br>
-<sub><b>Apple Watch.</b> On the wrist, where most thoughts actually arrive.</sub>
+<img alt="The Capture to Ledge complication on an Apple Watch face" src="design/screenshots/watch-complication.png" width="240"><br>
+<sub><b>Apple Watch.</b> The Capture to Ledge complication: on the wrist, where most thoughts actually arrive.</sub>
 </td>
 <td width="50%" align="center">
 <img alt="Capturing a thought on Apple Watch" src="design/screenshots/watch-capture.png" width="240"><br>
 <sub><b>Watch capture.</b> Dictate it, and it relays through the phone into the same inbox.</sub>
+</td>
+</tr>
+</table>
+
+<table>
+<tr>
+<td width="50%" align="center">
+<img alt="The Ledge menu bar menu" src="design/screenshots/mac-menu.png" width="300"><br>
+<sub><b>Menu bar.</b> Right-click the glyph: the panel, Quick Capture, the notes folder, Settings and Recovery.</sub>
 </td>
 </tr>
 </table>
