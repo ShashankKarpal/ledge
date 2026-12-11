@@ -36,7 +36,7 @@ procedure. You must walk it before and after the work, not just read it:
 
 - the `brand-surfaces-sop` skill (invoke it; it is the mandated gate for any
   change to this repo, including a rebuild or a device install)
-- `~/Projects-with-Claude/shashankkarpal/design/brand/BRAND-SURFACES.md`
+- `design/brand/BRAND-SURFACES.md` in the author's profile repository
   (the ledge section starts at line 89; the two dated sync quirks are at lines
   102 to 120)
 - the private operations extension named in the public SOP, file
@@ -719,7 +719,7 @@ Steps marked **[MODEL]** you can do yourself.
 **Step 1 [MODEL].** Re-read the repo state and confirm nothing has changed since
 this brief was written:
 
-    cd ~/Projects-with-Claude/ledge && git status --porcelain && git log -1 --oneline
+    cd <your ledge checkout> && git status --porcelain && git log -1 --oneline
 
 Expected: empty status, HEAD `2217305`. If HEAD differs, someone has committed
 since; read the diff before proceeding.
@@ -821,7 +821,7 @@ and back on. This can evict local copies, which is why the backup comes first.
 implementing. Order: M1, M3, M2, M6, M4, M5 from section 5. Run the core tests
 after each change:
 
-    cd ~/Projects-with-Claude/ledge/core && swift test
+    cd <your ledge checkout>/core && swift test
 
 Expected: 41 tests pass (41 `func test` declarations exist in
 `core/Tests/LedgeCoreTests/LedgeCoreTests.swift`).
@@ -830,7 +830,7 @@ Expected: 41 tests pass (41 `func test` declarations exist in
 9. The whole point of M5 is that a deploy must not be trusted until a round trip
 is proven.
 
-    cd ~/Projects-with-Claude/ledge && ./scripts/deploy.sh all
+    cd <your ledge checkout> && ./scripts/deploy.sh all
 
 **Step 14 [MODEL].** Re-verify every claim you intend to write down by running
 the check again. Then update `CHANGELOG.md` under Unreleased, add the new quirk
@@ -887,5 +887,5 @@ Documents read in full: `docs/spec.md`, `docs/STATUS-2026-08-17.md`,
 `apps/ios/Sources/Views/{RootView,InboxView}.swift`,
 `apps/ios/WatchSources/WatchSessionManager.swift`,
 `apps/mac/Sources/{AppDelegate,PanelContent}.swift`,
-`~/Projects-with-Claude/shashankkarpal/design/brand/BRAND-SURFACES.md`,
+`design/brand/BRAND-SURFACES.md` in the author's profile repository,
 two private session logs (2026-08-19 and 2026-09-01).
