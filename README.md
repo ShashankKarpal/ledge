@@ -29,7 +29,7 @@
 
 - Slides in from the edge of the screen on one hotkey, cursor already blinking on a fresh timestamped entry.
 - Saves every thought as plain Markdown in a folder you own.
-- Syncs across Mac, iPhone, iPad, and Apple Watch through iCloud Drive, with no account.
+- Syncs across Mac, iPhone, and iPad through iCloud Drive, with no account. The Apple Watch captures and hands each thought to the iPhone.
 - Captures from Siri, Shortcuts, and the Watch, so a thought lands even when the app is not open.
 - Resurfaces unchecked items instead of letting them disappear.
 - Asks for no filing decisions: no titles, no folders, no tags, no streaks.
@@ -103,12 +103,14 @@ Every image is marked SAMPLE VIEW: real screenshots with the entries, times and 
 - **Timestamped by default.** Day heading and time heading written automatically, newest first.
 - **Esc tucks away.** Autosaves, and removes an untouched empty entry.
 - **Siri capture.** "Capture my thought in Ledge", "Capture to Ledge", or "Add to Ledge". Invoking without text prompts "What's the thought".
-- **One capture action.** Back Tap, Lock Screen, Control Center, and the share sheet all route to the Capture to Ledge App Intent (see `shortcuts/`); a zero-app fallback recipe still appends to `capture/drop.md` even with nothing installed or signed.
+- **One capture action.** Back Tap, a Lock Screen Shortcuts widget and the share sheet run the Capture to Ledge App Intent through a one-action wrapper shortcut (see `shortcuts/`). Ledge's own widgets and Control Center control open the app straight into a capture field. A zero-app fallback recipe still appends to `capture/drop.md` even with nothing installed or signed.
 - **Watch dictation.** Captures from the wrist and relays through the phone. Failed relays re-queue automatically, and every payload carries a delivery id, so a capture never silently vanishes and never lands twice.
 - **Siri on the wrist.** The same capture phrases work on the Watch; queued delivery means the iPhone can be out of reach, and delivery only counts on confirmed receipt.
 - **Spool writer.** Out-of-app captures are queued and folded into the inbox automatically.
-- **Device attribution.** Every entry records the device it came from.
+- **Device attribution.** Every entry records the device it came from (for now, Siri and Shortcuts captures on an iPad are labelled iPhone).
 - **Paste as Markdown.** Rich text pasted into the Mac sidebar lands as clean Markdown: links, bold, italic, and lists survive, and pasted images are filed into `assets/` and referenced. Plain text stays plain.
+- **Quick Capture.** Click the menu bar glyph for a small capture field into the same inbox. Return saves, Esc closes.
+- **Shake to capture.** Start dragging text or a link anywhere, jiggle the cursor, and drop it on the pill that appears. No permissions needed.
 
 ### Find and follow up
 
@@ -124,7 +126,7 @@ Every image is marked SAMPLE VIEW: real screenshots with the entries, times and 
 
 - **Menu bar item** with a custom template glyph.
 - **Settings window.** Hotkey, panel width, Attic timing, start at login. No more editing settings.json by hand.
-- **Home Screen and Lock Screen widgets** carrying the Step mark.
+- **Home Screen and Lock Screen widgets** carrying the Step mark, and a **Control Center control**.
 - **Watch face complications** (circular, corner, rectangular, inline), one tap into capture.
 - **Live heartbeat.** Watches the spool and pending queue so out-of-app captures appear without a refresh.
 
@@ -132,13 +134,13 @@ Every image is marked SAMPLE VIEW: real screenshots with the entries, times and 
 
 - **Plain Markdown.** Days newest first, entries newest first, timestamps automatic.
 - **No lock-in.** Any Markdown editor reads and writes these files.
-- **Disposable index.** `.ledge/` holds search index and settings; delete it any time and it rebuilds.
+- **Machine state, not notes.** `.ledge/` holds settings, each device's heartbeat, the sync incident log and the list of captures already filed. None of it is your writing. Delete it and the apps recreate it, but settings and incident history start over.
 - **Self-healing.** Inbox writes happen under file coordination, and every load detects and repairs corruption automatically.
 - **Three safety nets under every capture, plus a window to see them.** A per-device write-ahead capture log and the Mac editor's recovery journal live outside iCloud; the Mac also keeps dated, verified, bounded backups of `inbox.md` there. Right-click the menu bar glyph and choose Recovery to see folder state, every device's heartbeat, what is waiting in the spool, anything unaccounted for, the last 30 days of sync incidents, and the backups. Its diagnostic report never contains your text.
 
 ## Stack
 
-- Core: Swift package (`LedgeCore`), pure Foundation, unit tested
+- Core: Swift package (`LedgeCore`), Foundation and CryptoKit only, 93 unit tests
 - Mac: AppKit, Carbon hotkey, non-activating panel
 - iOS and iPadOS: SwiftUI, generated with XcodeGen
 - watchOS: SwiftUI capture relay
@@ -153,7 +155,7 @@ Apple platforms only, by design. Ledge is Swift and SwiftUI end to end, and it s
 | macOS | 13 |
 | iOS and iPadOS | 16 |
 | watchOS | 10 |
-| Home Screen and Lock Screen widgets | iOS 18 |
+| Widgets and the Control Center control | iOS 18 |
 | Watch face complications | watchOS 10 |
 
 ## Install
@@ -192,7 +194,7 @@ open build/Ledge.app
 
 First launch creates the notes folder at `~/Library/Mobile Documents/com~apple~CloudDocs/Ledge`, or `~/Documents/Ledge` if iCloud Drive is unavailable.
 
-For iPhone, iPad, and Watch: `brew install xcodegen`, then `cd apps/ios && xcodegen generate`, open the project in Xcode, select your team, and run. Or copy `.env.example` to `.env`, set `LEDGE_DEVELOPMENT_TEAM` to your Apple Team ID, and use `./scripts/deploy.sh` to build and install on every connected device at once.
+For iPhone, iPad, and Watch: `brew install xcodegen`, then `cd apps/ios && xcodegen generate`, open the project in Xcode, select your team, and run. Or copy `.env.example` to `.env`, set `LEDGE_DEVELOPMENT_TEAM` to your Apple Team ID, and use `./scripts/deploy.sh` to build and install on the Mac, one iOS device (the first it finds, normally your iPhone) and an Apple Watch in one run. Install on a second iOS device, such as an iPad, from Xcode.
 
 ## Usage
 
@@ -224,8 +226,8 @@ apps/mac/       Mac sidebar app
 apps/ios/       iPhone and iPad app, the watchOS relay, and the widgets
 shortcuts/      capture trigger setup (intent-first) and the zero-app fallback recipe
 design/         brand assets, tokens, screenshots, BRAND.md
-docs/           architecture spec, file-format contract, sync reliability brief, incident ledger, roadmap red-team review, uninstall guide, tour storyboard
-scripts/        build, deploy, notarize, the README tour converter, and the seven-day gate
+docs/           architecture spec, file-format contract, sync reliability brief, incident ledger, roadmap red-team review, a 2026-08-17 status note, uninstall guide, tour storyboard
+scripts/        build, deploy, notarize, the CI version and platform checks, the deploy probe writer, the README tour converter, and the seven-day gate with its test
 ```
 
 ## Roadmap
@@ -233,14 +235,16 @@ scripts/        build, deploy, notarize, the README tour converter, and the seve
 | Version | Goal | Status |
 |---|---|---|
 | v0.2 | Sync hardening, device attribution, live heartbeats | Shipped |
-| v0.3 | Capture everywhere: Siri, Shortcuts, Watch | Shipped |
-| v0.3.1 | Widgets and the Step identity across every surface | Shipped |
+| v0.3 | Capture everywhere: Siri, Shortcuts, Watch, and Send to Reminders on iPhone | Shipped (tagged; first download in v0.3.2) |
+| v0.3.1 | Widgets and the Step identity across every surface | Shipped (tagged; first download in v0.3.2) |
 | v0.3.2 | Notarized download matching the source, Edit menu so paste and copy work on the Mac | Shipped |
 | v0.4 | Paste as Markdown, the Morning Ledge daily digest, a Settings window | Shipped |
-| v0.4.x | Capture trust: the watch relay never loses or duplicates a capture, the inbox self-heals, single-source version stamping in CI, the seven-day gate | Shipped |
-| v0.5.x | Capture durability: write-ahead capture log, editor recovery journal, incident log, deploy verification, Recovery window, local backups outside iCloud, merge-as-edit, save on SIGTERM. Reminders handoff shipped on iOS (entry context menu). | Shipped |
-| v0.5 gate | Reminders handoff on the Mac. The iOS Share Sheet extension is killed (the Capture to Ledge Shortcut already covers the share sheet). | Gated |
-| Cut | Local AI adapter, end-of-day sweep, the rich editor layer (inline images, KaTeX, mermaid, PDF export, focus mode, floating windows), TestFlight beta: cut in the 2026-08-17 roadmap review (`docs/ROADMAP-REDTEAM-2026-08-17.md`), which names the conditions for bringing local AI and TestFlight back | Cut |
+| v0.4.x | Capture trust: the watch relay never loses or duplicates a capture, the inbox self-heals, single-source version stamping in CI, the seven-day gate | Shipped, released in v0.5.2 |
+| v0.5.x | Capture durability: write-ahead capture log, editor recovery journal, incident log, deploy verification, Recovery window, local backups outside iCloud, merge-as-edit, save on SIGTERM | Shipped, released in v0.5.2 |
+| After the gate | Reminders handoff on the Mac; a Recovery window on iPhone | Gated |
+| Next Mac release | Say so in the menu and in Recovery when the summon hotkey fails to register (a bug fix, not gated) | Parked |
+| Conditional | CloudKit private database as the store, with a one-way Markdown export, only once docs/INCIDENT-LEDGER.md holds two to four weeks of evidence under real use | Waiting on evidence |
+| Cut | Local AI adapter, end-of-day sweep, the rich editor layer (inline images, KaTeX, mermaid, PDF export, focus mode, floating windows), TestFlight beta, the iOS Share Sheet extension (the Capture to Ledge Shortcut covers the share sheet): cut in the 2026-08-17 roadmap review (`docs/ROADMAP-REDTEAM-2026-08-17.md`), which names the condition for bringing local AI back; TestFlight is killed outright (CLAUDE.md) | Cut |
 | Later | App Store release | Deferred |
 
 New feature work is gated: a version marked **Gated** starts only after the
@@ -255,7 +259,7 @@ mechanic for you; the app itself still has no streaks and never will.
 - Plain Markdown files in a folder you own. Nothing else.
 - No accounts, no analytics, no telemetry.
 - No network calls beyond iCloud's own file sync, performed by the OS.
-- Enable Advanced Data Protection for stronger cloud encryption, or point Ledge at a local folder for zero cloud presence.
+- Enable Advanced Data Protection for stronger cloud encryption. For zero cloud presence: on iPhone and iPad, pick a folder outside iCloud Drive; the Mac uses `~/Documents/Ledge` only when iCloud Drive is turned off.
 
 ## License
 

@@ -246,9 +246,8 @@ live and unfixed; J is the most likely explanation for today.
   (`apps/ios/Sources/Views/RootView.swift` line 44), and the banner reads
   "Ledge lost access to your folder."
 - **Fix:** tap the folder icon and re-pick iCloud Drive > Ledge.
-- **Evidence:** BRAND-SURFACES.md lines 102 to 108; session log
-  `_claude-chats/kk1/2026-08-19_0921_kk1-cowork_ledge-sync-incident-sop.md`
-  lines 27 to 31.
+- **Evidence:** BRAND-SURFACES.md lines 102 to 108; a private session log
+  (2026-08-19), lines 27 to 31.
 
 ### B. App state hid failure mode A (fixed 2026-08-19)
 
@@ -433,8 +432,8 @@ Original text follows.
 | 2026-07-27 | Shortcuts bookmark orphaning fixed; `deploy.sh` created; iOS heartbeat added | `234ff67`, `2df4c26`, `a707685` |
 | 2026-08-01 | v0.4.0 | `9ebd0b0` |
 | 2026-08-16 13:47 | a capture lands in `drop.md` and is never folded | `docs/STATUS-2026-08-17.md` line 20 |
-| 2026-08-17 | heavy reinstall day: Siri fix, Watch install, on-device verification, capture-trust work | `4a26a6e`, `fc325d2`, `4471c7b`, `21cd69c`, `146bddb`, `4407c23`, and five kk2 session logs |
-| 2026-08-19 08:58 | **sync reported broken after the reinstalls**; three stacked layers diagnosed and fixed; round trip verified at 08:39 and 09:13 | `63e2439`; `_claude-chats/kk1/2026-08-19_0921_kk1-cowork_ledge-sync-incident-sop.md` lines 16, 27 to 34 |
+| 2026-08-17 | heavy reinstall day: Siri fix, Watch install, on-device verification, capture-trust work | `4a26a6e`, `fc325d2`, `4471c7b`, `21cd69c`, `146bddb`, `4407c23`, and five private session logs |
+| 2026-08-19 08:58 | **sync reported broken after the reinstalls**; three stacked layers diagnosed and fixed; round trip verified at 08:39 and 09:13 | `63e2439`; a private session log (2026-08-19), lines 16, 27 to 34 |
 | 2026-08-19 | both quirks written into BRAND-SURFACES.md | lines 102 to 120 |
 | 2026-08-31 approx 17:00 | Mac last booted; `bird`/`fileproviderd` start | `uptime`, `ps -Ao etime` |
 | 2026-09-02 20:47 | Mac app rebuilt and installed | `/Applications/Ledge.app` mtime |
@@ -462,7 +461,7 @@ nothing between 2026-08-19 and 2026-09-03 except XProtect data updates
 
 **Ruled out: the Mac hostname rename.** It was planned in detail on 2026-09-01
 but has not started; the M4 is still named `helios`
-(`_claude-chats/kk1/2026-09-01_1837_kk1-cowork_m4-rename-runbook-handoff.md`
+(a private session log of 2026-09-01,
 lines 31 and 54). Only the M1 was renamed, and the M1 does not run Ledge.
 
 **Ruled out: free-provisioning profile expiry.** That would give a genuine
@@ -889,5 +888,4 @@ Documents read in full: `docs/spec.md`, `docs/STATUS-2026-08-17.md`,
 `apps/ios/WatchSources/WatchSessionManager.swift`,
 `apps/mac/Sources/{AppDelegate,PanelContent}.swift`,
 `~/Projects-with-Claude/shashankkarpal/design/brand/BRAND-SURFACES.md`,
-`~/Projects-with-Claude/_claude-chats/kk1/2026-08-19_0921_kk1-cowork_ledge-sync-incident-sop.md`,
-`~/Projects-with-Claude/_claude-chats/kk1/2026-09-01_1837_kk1-cowork_m4-rename-runbook-handoff.md`.
+two private session logs (2026-08-19 and 2026-09-01).

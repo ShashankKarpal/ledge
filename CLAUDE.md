@@ -101,7 +101,7 @@ check here first.
   fleet's private cross-session handoff repo; the fleet root CLAUDE.md (one
   directory up) names that repo and its handoffs/ path. Write or refresh
   the handoff at session end, always.
-- Session logs: ../_claude-chats/ (kk1 and kk2 subfolders; filenames contain
+- Session logs: ../_claude-chats/ (one subfolder per account; filenames contain
   "ledge").
 - Knowledge dumps v1 to v5, the densest project reasoning, deliberately purged
   from this repo's public history: ../_private/ledge-knowledge-dumps/ (five

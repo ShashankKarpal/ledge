@@ -1,6 +1,6 @@
 # Roadmap red team, 2026-08-17
 
-Three passes: recover the inherited roadmap, attack the inheritance, attack the replacement. Performed by a kk2 Claude Code session against the repo, the kk1 session logs, the five knowledge dumps, and the live data folder. Usage claims cite the live inbox as observed on 2026-08-17; entry contents are deliberately not quoted.
+Three passes: recover the inherited roadmap, attack the inheritance, attack the replacement. Performed by an account 2 Claude Code session against the repo, the account 1 session logs, the five knowledge dumps, and the live data folder. Usage claims cite the live inbox as observed on 2026-08-17; entry contents are deliberately not quoted.
 
 ---
 
@@ -16,16 +16,16 @@ Recovered verbatim where possible, with sources.
 | v0.6 | "Optional local AI adapter (LM Studio, off by default) for inbox summaries and stale-loop surfacing, end-of-day sweep" | Planned |
 | Later | "Inline images, focus mode, App Store release, single-source version stamping in CI" | Planned |
 
-**Session-log restatement** (_claude-chats/kk1/2026-08-01_1839_kk1-cowork_ledge-v040-release-audit.md, open threads 3 to 5): same three tiers, with the added rationale that TestFlight is "the item that removes the seven day re-signing wall" (a wall that no longer exists on the maintainer's paid membership; see Pass 2, item 4).
+**Session-log restatement** (a private session log, open threads 3 to 5): same three tiers, with the added rationale that TestFlight is "the item that removes the seven day re-signing wall" (a wall that no longer exists on the maintainer's paid membership; see Pass 2, item 4).
 
 **Spec backlog** (docs/spec.md section 8): M5 rich layer (inline images, KaTeX and mermaid, PDF export, floating windows, focus mode, slash menu, /timer, Vision OCR indexing); M6 optional AI (localhost adapter, tag suggest, summarize, brain-dump-to-checklist, search rerank, FoundationModels probe). The v1 knowledge dump section 7 adds: end-of-day sweep, context breadcrumb, hyperfocus breadcrumb, one-shot gentle reminders.
 
 **Non-code roadmap:**
-- Reddit launch: copy banked 2026-07-29 (kk1 log 2026-07-29_2155), still unposted per docs/STATE.md on 2026-08-07.
-- Karl as first external tester: open thread since 2026-07-31 (kk1 log 2026-07-31_1853), never confirmed sent.
+- Reddit launch: copy banked 2026-07-29 (a private session log), still unposted per docs/STATE.md on 2026-08-07.
+- A would-be tester as the first external tester: open thread since 2026-07-31 (a private session log), never confirmed sent.
 - VERSION single-source mechanism: flagged in knowledge-dump-v5 section 3.4, "target v0.4", still open.
 - The M1 behavior gate: "7 consecutive days where every stray thought goes into Ledge" (knowledge dumps v1 section 11, v2 section 8, v3 section 5). Appears in every dump, was never re-checked in any later artifact.
-- Distribution tiers (kk1 log 2026-07-29_2155): Tier 1 notarized GitHub zips now; Tier 2 TestFlight deferred; Tier 3 App Store deferred (would require sandboxing the Mac app and an iCloud container entitlement migration).
+- Distribution tiers (a private session log of 2026-07-29): Tier 1 notarized GitHub zips now; Tier 2 TestFlight deferred; Tier 3 App Store deferred (would require sandboxing the Mac app and an iCloud container entitlement migration).
 
 ---
 
@@ -82,7 +82,7 @@ Attack: `notes/` empty, `assets/` empty, zero named notes ever created. These se
 **C9. The M1 gate reinstated as the release gate.** No new feature work ships until seven consecutive days of real capture, checked by a pull-only script (entry dates from inbox.md), never a badge or streak UI.
 Attack one: gamification through the back door, violating the anti-streak ban. Rebuttal: the ban targets coercive UI; a script the owner runs by hand displays nothing unprompted and coerces nothing. Attack two: this is process, not a feature. Conceded, and kept anyway: it is the single highest-leverage item because it is the kill condition for the next imagined feature. Verdict: **SURVIVES**, honestly labeled as process.
 
-**C10. Distribution decision with a deadline.** Execute the Reddit launch (copy has been banked since 2026-07-29) or archive the copy and close the thread. Send the Karl build or drop the thread. One calendar date, two named outcomes each.
+**C10. Distribution decision with a deadline.** Execute the Reddit launch (copy has been banked since 2026-07-29) or archive the copy and close the thread. Send the build to the would-be tester or drop the thread. One calendar date, two named outcomes each.
 Attack: not a feature, and launches motivated by sunk copy are backwards. Rebuttal: it is the oldest open loop in the project and it silently props up C5 and the App Store tier; deciding it (either way) deletes a standing justification for audience-facing work. The attack on "launch because copy exists" is accepted: the default on the deadline is archive, and launching requires a positive reason, such as wanting testers for capture-trust feedback. Verdict: **SURVIVES** as a decision item.
 
 ---
